@@ -20,10 +20,10 @@ function params = quadrotor_parameters()
 
     
     % Drag matrix
-    %D11 ≈ D22 < D33
+    %chose them all eqaul according to the paper for simplified results
     params.D11 = 0.001; %drag coefficients at translation
     params.D22 = 0.001;
-    params.D33 = 0.002;
+    params.D33 = 0.001;
 
     params.D_B = diag([params.D11, params.D22, params.D33]);
 
