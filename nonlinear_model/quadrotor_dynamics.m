@@ -26,6 +26,8 @@ omega = SX.sym('omega',4,1);
 W_eta = angular_velocity_mapping(eta);
 eta_dot = W_eta\w_B;
 
+%% get torque vector
+[tau_B,T_B]=thrust_and_torque(omega);
 
 
 
