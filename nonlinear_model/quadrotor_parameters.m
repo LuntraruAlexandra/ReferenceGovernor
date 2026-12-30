@@ -6,8 +6,8 @@ function params = quadrotor_parameters()
     params.l = 0.046; %distance between motor and centre of mass
 
     % Rotor parameters
-    params.k = 3.16e-10; %
-    params.b = 7.94e-12; %b = bi assumption as drag coefficients of rotors
+    params.k = 2.2e-8; %
+    params.b = 1e-9; %b = bi assumption as drag coefficients of rotors
     params.I_M = 1e-9;
 
     % Moments of inertia
@@ -26,5 +26,9 @@ function params = quadrotor_parameters()
     params.D33 = 0.001;
 
     params.D_B = diag([params.D11, params.D22, params.D33]);
+
+    params.beta1_pwm = 0.35;
+    params.beta2_pwm = 0.26;
+    params.V_battery = 3.7;
 
 end

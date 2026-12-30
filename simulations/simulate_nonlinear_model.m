@@ -1,9 +1,9 @@
 function [t, X] = simulate_nonlinear_model(x0, U, dt)
 
     import casadi.*
-    [~, x, omega, x_dot] = build_nonlinear_model();
+    [~, x, u, x_dot] = build_nonlinear_model();
 
-    ode = struct('x', x, 'p', omega, 'ode', x_dot);
+    ode = struct('x', x, 'p', u, 'ode', x_dot);
     F = integrator('F', 'cvodes', ode, 0, dt);
     %dt is the step for calling the integrator!
 

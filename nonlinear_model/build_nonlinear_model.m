@@ -1,4 +1,4 @@
-function[f, x, omega, x_dot] = build_nonlinear_model()
+function[f, x, u, x_dot] = build_nonlinear_model()
     %Modelling and Control of the Crazyflie Quadrotor 
     % for Aggressive and Autonomous Flight by Optical Flow Driven State Estimation
     %Marcus Greiff
@@ -6,7 +6,7 @@ function[f, x, omega, x_dot] = build_nonlinear_model()
 
     %omega = [omega1 omega2 omega3 omega4]'; omegai -- angular speed of each
     %rotor i
-    omega = SX.sym('omega',4,1);
+    %omega = SX.sym('omega',4,1);
     
     %% state 
     %p = [x y z]'; -- position in global coordinate system
@@ -23,7 +23,9 @@ function[f, x, omega, x_dot] = build_nonlinear_model()
     
     
     %%
-    x_dot = quadrotor_dynamics(x, omega);
+    % u = [T tau_phi tau_theta tau_psi]'
+    u = SX.sym('u', 4, 1);
+    x_dot = quadrotor_dynamics(x, u);
     
-    f = Function('f', {x, omega}, {x_dot});
+    f = Function('f', {x, u}, {x_dot});
 end

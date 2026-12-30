@@ -1,7 +1,6 @@
-function [eta_dot, wb_dot]=rotation_dynamics(x,omega)
+function [eta_dot, wb_dot]=rotation_dynamics(x,tau_B)
     %used Laborator_drona.pdf Newton-Euler --> eq (8) + (12)
     params = quadrotor_parameters();
-    [tau_B,~]=thrust_and_torque(omega)
     Ixx = params.I_B(1,1);
     Iyy = params.I_B(2,2);
     Izz = params.I_B(3,3);
