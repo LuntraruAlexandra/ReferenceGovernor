@@ -1,5 +1,5 @@
 function[tau_B,T_B]=thrust_and_torque(omega)
-    params = quadrotor_parameters()
+    params = quadrotor_parameters();
     
     %implementation for "+" configuration of the drone
     %roll torque
